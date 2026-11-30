@@ -394,6 +394,7 @@ jobs:
               grep -q "^CONFIG_PACKAGE_${PKG}=y" .config || { echo "::error::Missing ${PKG}"; FAIL=1; }
             done
             grep -q '^CONFIG_KERNEL_DEBUG_INFO_BTF=y' .config || { echo '::error::Missing kernel BTF'; FAIL=1; }
+            grep -q '^CONFIG_KERNEL_DEBUG_INFO_REDUCED=y' .config && { echo '::error::Reduced debug info prevents BTF'; FAIL=1; }
             grep -q '^CONFIG_KERNEL_BPF_SYSCALL=y' .config || { echo '::error::Missing BPF syscall'; FAIL=1; }
             grep -q '^CONFIG_PACKAGE_kmod-nft-offload=y' .config || { echo '::error::PPE/Flowtable package missing'; FAIL=1; }
           fi
