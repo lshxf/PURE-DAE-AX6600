@@ -13,6 +13,7 @@ CONFIG_PACKAGE_kmod-veth=y
 # DAE CO-RE eBPF programs require the running kernel's BTF.
 # Build BTF into vmlinux so /sys/kernel/btf/vmlinux is available at runtime.
 CONFIG_KERNEL_DEBUG_INFO=y
+CONFIG_KERNEL_DEBUG_INFO_REDUCED=n
 CONFIG_KERNEL_DEBUG_INFO_BTF=y
 CONFIG_KERNEL_BPF_SYSCALL=y
 CONFIG_PACKAGE_vmlinux-btf-builtin=y
