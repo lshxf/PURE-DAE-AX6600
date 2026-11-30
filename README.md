@@ -11,6 +11,32 @@ OpenWrt / AX6600 / IPQ6010 / JDCloud RE-CS-02 / PPE / Router Firmware / Cloud Bu
 [👉 进入项目主页](https://github.com/ones20250/Openwrt-AX6600)
 ---
 
+## 🧩 本仓库专用：PURE-DAE 版本
+
+本仓库在上游 PURE 纯净版基础上增加独立的 **PURE-DAE** 云编译入口，仅面向京东云雅典娜 AX6600（JDCloud RE-CS-02 / IPQ6010）。
+
+- 预装 DAE 2.1.3、LuCI DAE、DAE LuCI 公共库。
+- 启用 TC/eBPF 所需内核模块：`kmod-sched-core`、`kmod-sched-bpf`、`kmod-veth`。
+- 编译启用内核 BTF：`CONFIG_KERNEL_DEBUG_INFO_BTF=y`，供 DAE CO-RE eBPF 程序使用。
+- DAE 支持 Hysteria2（HY2）节点；节点可按 DAE 支持的协议链接/配置方式填写。参见 [DAE 代理协议列表](https://github.com/daeuniverse/dae/blob/main/docs/en/proxy-protocols.md)。
+- 不集成 PLUS 的 PassWall2、OpenClash、Docker、AdGuard Home，也不集成 Honk。
+
+### 关于 PPE / Flow Offloading
+
+本版本保留 Qualcomm PPE 及 `kmod-nft-offload` 相关驱动/包，但**默认关闭软件和硬件 flow offloading**。DAE 在 TC/eBPF hook 处理流量，而 flowtable 卸载可能让后续数据包绕过 TC hook；开启卸载可能造成部分连接未被 DAE 接管。参考 [DAE 工作原理](https://github.com/daeuniverse/dae/blob/main/docs/en/how-it-works.md) 与 [Linux flowtable 文档](https://www.kernel.org/doc/html/next/networking/nf_flowtable.html)。
+
+因此，DAE 版优先保证透明代理接管完整性，不承诺同时获得完整的路由硬件流表加速。若手动重新开启 flow offloading，需重新验证所有终端的代理命中情况。
+
+### 首次启动 DAE
+
+DAE 服务默认不自动启动，避免未配置节点/规则时影响正常上网。刷机后进入 LuCI「服务 → DAE」，检查并编辑 `/etc/dae/config.dae`，通过 `dae validate` 验证配置后，再启用服务和开机启动。
+
+### 云编译入口
+
+GitHub Actions → **PURE-DAE**。首次提交会自动执行配置验证；验证通过后再触发完整固件编译。也可手动运行并选择仅生成配置文件（TEST）。
+
+---
+
 ## ⭐ 项目特点
 
 - 🔥 **云编译构建** - 基于 GitHub Actions 完全自动化极速编译（宿主工具穿透与缓存优化）

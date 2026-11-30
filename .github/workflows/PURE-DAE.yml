@@ -1,0 +1,40 @@
+name: PURE-DAE
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/PURE-DAE.yml'
+      - '.github/workflows/WRT-CORE.yml'
+      - 'Config/GENERAL_AX6600_DAE.txt'
+  workflow_dispatch:
+    inputs:
+      TEST:
+        description: '仅生成并验证 .config，不编译固件'
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+  actions: write
+
+jobs:
+  build:
+    uses: ./.github/workflows/WRT-CORE.yml
+    with:
+      WRT_CONFIG: IPQ60XX-WIFI-YES
+      WRT_THEME: bootstrap
+      WRT_NAME: OWRT
+      WRT_SSID: OWRT
+      WRT_WORD: '12345678'
+      WRT_IP: 192.168.10.1
+      WRT_PW: 无
+      WRT_REPO: https://github.com/ones20250/immortalwrt_ipq.git
+      WRT_BRANCH: owrt
+      WRT_SOURCE: ones20250/immortalwrt_ipq
+      WRT_PROFILE: PURE
+      WRT_DAE: 'true'
+      # First push is a config-only gate. Once it passes, switch this expression
+      # to 'false' in a follow-up commit to start the full firmware build.
+      WRT_TEST: ${{ github.event_name == 'push' && 'true' || inputs.TEST }}

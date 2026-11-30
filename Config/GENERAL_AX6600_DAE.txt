@@ -1,0 +1,23 @@
+# PURE-DAE profile: DAE engine + LuCI + TC/eBPF + built-in kernel BTF
+# This file is appended after GENERAL_AX6600.txt and overrides kmod-veth=n.
+
+CONFIG_PACKAGE_dae=y
+CONFIG_PACKAGE_luci-app-dae=y
+CONFIG_PACKAGE_luci-lib-daeuniverse=y
+
+# DAE TC datapath dependencies
+CONFIG_PACKAGE_kmod-sched-core=y
+CONFIG_PACKAGE_kmod-sched-bpf=y
+CONFIG_PACKAGE_kmod-veth=y
+
+# DAE CO-RE eBPF programs require the running kernel's BTF.
+# Build BTF into vmlinux so /sys/kernel/btf/vmlinux is available at runtime.
+CONFIG_KERNEL_DEBUG_INFO=y
+CONFIG_KERNEL_DEBUG_INFO_BTF=y
+CONFIG_KERNEL_BPF_SYSCALL=y
+CONFIG_PACKAGE_vmlinux-btf-builtin=y
+
+# Keep Qualcomm PPE/NFT offload packages available in the firmware.
+# The DAE workflow disables flow_offloading and flow_offloading_hw by default
+# because nft flowtable hardware/software offload can bypass the TC/eBPF hooks.
+CONFIG_PACKAGE_kmod-nft-offload=y
