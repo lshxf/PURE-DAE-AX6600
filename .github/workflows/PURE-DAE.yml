@@ -35,6 +35,5 @@ jobs:
       WRT_SOURCE: ones20250/immortalwrt_ipq
       WRT_PROFILE: PURE
       WRT_DAE: 'true'
-      # First push is a config-only gate. Once it passes, switch this expression
-      # to 'false' in a follow-up commit to start the full firmware build.
-      WRT_TEST: ${{ (github.event_name == 'push' || inputs.TEST) && 'true' || 'false' }}
+      # Initial stage is config-only. After it passes, set this to 'false' for a full firmware build.
+      WRT_TEST: 'true'
