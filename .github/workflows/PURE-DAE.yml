@@ -36,4 +36,5 @@ jobs:
       WRT_PROFILE: PURE
       WRT_DAE: true
       # Pushes run config-only validation; set to false for a full firmware build after it passes.
-      WRT_TEST: ${{ github.event_name == 'push' || inputs.TEST }}
+      # Push builds firmware; manual dispatch can check TEST for config-only validation.
+      WRT_TEST: ${{ github.event_name == 'workflow_dispatch' && inputs.TEST }}
