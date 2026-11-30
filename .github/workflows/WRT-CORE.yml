@@ -157,7 +157,11 @@ jobs:
             test -f "$FIREWALL_DEFAULT"
             sed -i -E '/^[[:space:]]*option flow_offloading[[:space:]]+1([[:space:]]*)$/s/1/0/' "$FIREWALL_DEFAULT"
             sed -i -E '/^[[:space:]]*option flow_offloading_hw[[:space:]]+1([[:space:]]*)$/s/1/0/' "$FIREWALL_DEFAULT"
-            grep -Eq '^[[:space:]]*option flow_offloading[[:space:]]+0[[:space:]]*
+            grep -Eq '^[[:space:]]*option flow_offloading[[:space:]]+0[[:space:]]*$' "$FIREWALL_DEFAULT"
+            grep -Eq '^[[:space:]]*option flow_offloading_hw[[:space:]]+0[[:space:]]*$' "$FIREWALL_DEFAULT"
+          fi
+
+      - name: Check Scripts
         run: |
           find ./ -maxdepth 3 -type f -iregex ".*\(txt\|sh\)$" -exec dos2unix {} \; -exec chmod +x {} \;
 
