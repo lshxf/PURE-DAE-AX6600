@@ -1,0 +1,12 @@
+name: Caller-Probe
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/Caller-Probe.yml'
+      - '.github/workflows/Reusable-Probe.yml'
+jobs:
+  call:
+    uses: ./.github/workflows/Reusable-Probe.yml
+    with:
+      probe: hello

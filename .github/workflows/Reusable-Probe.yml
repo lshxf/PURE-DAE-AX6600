@@ -1,0 +1,13 @@
+name: Reusable-Probe
+on:
+  workflow_call:
+    inputs:
+      probe:
+        required: true
+        type: string
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Echo input
+        run: echo "reusable workflow received ${{ inputs.probe }}"
