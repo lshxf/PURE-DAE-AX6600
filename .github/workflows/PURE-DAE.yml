@@ -37,4 +37,4 @@ jobs:
       WRT_DAE: 'true'
       # First push is a config-only gate. Once it passes, switch this expression
       # to 'false' in a follow-up commit to start the full firmware build.
-      WRT_TEST: ${{ github.event_name == 'push' && 'true' || inputs.TEST }}
+      WRT_TEST: ${{ (github.event_name == 'push' || inputs.TEST) && 'true' || 'false' }}
